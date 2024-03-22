@@ -1,8 +1,6 @@
 # Licenciatura em Engenharia Informática e de Computadores
 
-# Space Invaders Game
-
-## Projeto de Laboratório de Informática e Computadores 2023/24
+## Space Invaders Game - Projeto de Laboratório de Informática e Computadores 2023/24
 
 ## 1 - Descrição
 
