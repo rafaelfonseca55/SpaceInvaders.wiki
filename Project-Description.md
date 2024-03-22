@@ -1,6 +1,6 @@
-# Licenciatura em Engenharia Informática e de Computadores
+# Licenciatura em Engenharia Informática e de Computadores (LEIC) 2023/24
 
-## Space Invaders Game - Projeto de Laboratório de Informática e Computadores 2023/24
+## Space Invaders Game - Projeto de Laboratório de Informática e Computadores
 
 ## 1 - Descrição
 
