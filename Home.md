@@ -236,80 +236,94 @@ Figura 14 – Diagrama lógico do Jogo Invasores Espaciais ( Space Invaders Game
 ```
 **_2.5.1 HAL_**
 
-`object HAL { // Virtualiza o acesso ao sistema UsbPort`\
-`// Inicia a classe`\
-`fun init() ...`\
-`// Retorna true se o bit tiver o valor lógico ‘1’`\
-`fun isBit(mask: Int): Boolean ...`\
-`// Retorna os valores dos bits representados por mask presentes no UsbPort`\
-`fun readBits(mask: Int): Int ...`\
-`// Escreve nos bits representados por mask os valores dos bits correspondentes em value`\
-`fun writeBits(mask: Int, value: Int) ...`\
-`// Coloca os bits representados por mask no valor lógico ‘1’`\
-`fun setBits(mask: Int) ...`\
-`// Coloca os bits representados por mask no valor lógico ‘0’`\
-`fun clrBits(mask: Int) ...`\
-`}`
+```kotlin
+object HAL {
+    // Virtualiza o acesso ao sistema UsbPort
+    // Inicia a classe
+    fun init() ...
+    // Retorna true se o bit tiver o valor lógico ‘1’
+    fun isBit(mask: Int): Boolean ...
+    // Retorna os valores dos bits representados por mask presentes no UsbPort
+    fun readBits(mask: Int): Int ...
+    // Escreve nos bits representados por mask os valores dos bits correspondentes em value
+    fun writeBits(mask: Int, value: Int) ...
+    // Coloca os bits representados por mask no valor lógico ‘1’
+    fun setBits(mask: Int) ...
+    // Coloca os bits representados por mask no valor lógico ‘0’
+    fun clrBits(mask: Int) ...
+}
+```
 
 **_2.5.2 KBD_**
 
-**object KBD {** // Ler teclas. Métodos retornam ‘0’..’9’,’#’,’*’ ou NONE.
-**const val NONE = 0;**
-// Inicia a classe
-**fun init() ...**
-// Retorna de imediato a tecla premida ou NONE se não há tecla premida.
-**fun getKey(): Char ...**
-// Retorna a tecla premida, caso ocorra antes do ‘timeout’ (representado em milissegundos), ou
-NONE caso contrário.
-**fun waitKey(timeout: Long): Char ...
-}**
+```kotlin
+object KBD {
+    // Ler teclas. Métodos retornam ‘0’..’9’,’#’,’*’ ou NONE.
+    const val NONE = 0;
+    // Inicia a classe
+    fun init() ...
+    // Retorna de imediato a tecla premida ou NONE se não há tecla premida.
+    fun getKey(): Char ...
+    // Retorna a tecla premida, caso ocorra antes do ‘timeout’ (representado em milissegundos), ou NONE caso contrário.
+    fun waitKey(timeout: Long): Char ...
+}
+```
 
 **_2.5.3 LCD_**
 
-**object LCD {** // Escreve no LCD usando a interface a 8 bits.
-**private const val LINES = 2, COLS = 16** // Dimensão do display.
-**private const val SERIAL_INTERFACE = false** // Define se a interface é Série ou Paralela
-// Escreve um byte de comando/dados no LCD em paralelo
-**private fun writeByteParallel(rs: Boolean, data: Int) ...**
-// Escreve um byte de comando/dados no LCD em série
-**private fun writeByteSerial(rs: Boolean, data: Int) ...**
-// Escreve um byte de comando/dados no LCD
-**private fun writeByte(rs: Boolean, data: Int) ...**
-// Escreve um comando no LCD
-**private fun writeCMD(data: Int) ...**
-// Escreve um dado no LCD
-**private fun writeDATA(data: Int) ...**
-// Envia a sequência de iniciação para comunicação a 8 bits.
-**fun init() ...**
-// Escreve um caráter na posição corrente.
-**fun write(c: Char) ...**
-// Escreve uma string na posição corrente.
-**fun write(text: String) ...**
-// Envia comando para posicionar cursor (‘line’:0..LINES-1 , ‘column’:0..COLS-1)
-**fun cursor(line: Int, column: Int) ...**
-// Envia comando para limpar o ecrã e posicionar o cursor em (0,0)
-**fun clear() ...
-}**
+```kotlin
+object LCD {
+    // Escreve no LCD usando a interface a 8 bits.
+    private const val LINES = 2, COLS = 16 // Dimensão do display.
+    private const val SERIAL_INTERFACE = false // Define se a interface é Série ou Paralela
+    
+    // Escreve um byte de comando/dados no LCD em paralelo
+    private fun writeByteParallel(rs: Boolean, data: Int) ...
+    // Escreve um byte de comando/dados no LCD em série
+    private fun writeByteSerial(rs: Boolean, data: Int) ...
+    // Escreve um byte de comando/dados no LCD
+    private fun writeByte(rs: Boolean, data: Int) ...
+    // Escreve um comando no LCD
+    private fun writeCMD(data: Int) ...
+    // Escreve um dado no LCD
+    private fun writeDATA(data: Int) ...
+    // Envia a sequência de iniciação para comunicação a 8 bits.
+    fun init() ...
+    // Escreve um caráter na posição corrente.
+    fun write(c: Char) ...
+    // Escreve uma string na posição corrente.
+    fun write(text: String) ...
+    // Envia comando para posicionar cursor (‘line’:0..LINES-1 , ‘column’:0..COLS-1)
+    fun cursor(line: Int, column: Int) ...
+    // Envia comando para limpar o ecrã e posicionar o cursor em (0,0)
+    fun clear() ...
+}
+```
+
 
 **_2.5.4 SerialEmitter_**
 
-**object SerialEmitter {** // Envia tramas para os diferentes módulos Serial Receiver.
-**enum class Destination {LCD, SCORE}**
-// Inicia a classe
-**fun init() ...**
-// Envia uma trama para o SerialReceiver identificado o destino em addr,os bits de dados em
-‘data’ e em size o número de bits a enviar.
-**fun send(addr: Destination, data: Int, size : Int) ...
-}**
+```kotlin
+object SerialEmitter {
+    // Envia tramas para os diferentes módulos Serial Receiver.
+    enum class Destination { LCD, SCORE }
+    // Inicia a classe
+    fun init() ...
+    // Envia uma trama para o SerialReceiver identificado o destino em addr,os bits de dados em ‘data’ e em size o número de bits a enviar.
+    fun send(addr: Destination, data: Int, size : Int) ...
+}
+```
 
 **_2.5.5 ScoreDisplay_**
 
-**object ScoreDisplay {** // Controla o mostrador de pontuação.
-// Inicia a classe, estabelecendo os valores iniciais.
-**fun init() ...**
-// Envia comando para atualizar o valor do mostrador de pontuação
-**fun setScore(value: Int) ...**
-// Envia comando para desativar/ativar a visualização do mostrador de pontuação
-**fun off(value: Boolean) ...**
-
-**}**
+```kotlin
+object ScoreDisplay {
+    // Controla o mostrador de pontuação.
+    // Inicia a classe, estabelecendo os valores iniciais.
+    fun init() ...
+    // Envia comando para atualizar o valor do mostrador de pontuação
+    fun setScore(value: Int) ...
+    // Envia comando para desativar/ativar a visualização do mostrador de pontuação
+    fun off(value: Boolean) ...
+}
+```
