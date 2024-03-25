@@ -15,9 +15,12 @@ por _M_ , para colocação do sistema em modo de Manutenção. O diagrama de blo
 Figura 1.
 ![image](https://github.com/rafaelfonseca55/SpaceInvaders/assets/62186306/3d942363-c08a-4934-a7b3-cf2252fcdd9f)
 
-```
-Figura 1 – Diagrama de blocos do jogo Invasores Espaciais ( Space Invaders Game )
-```
+
+
+<p align="center">
+  <strong>Figura 1:</strong> Diagrama de blocos do jogo Invasores Espaciais ( Space Invaders Game )
+</p>
+
 Sobre o sistema proposto podem realizar-se as seguintes ações em modo de Jogo:
 
 - **Jogo –** O jogo inicia-se quando for premida a tecla ‘ **_#_** ’ e existirem créditos disponíveis. Os Invasores Espaciais aparecem
@@ -42,7 +45,7 @@ No modo Manutenção podem realizar-se as seguintes ações sobre o sistema:
     conter o número de jogos realizados e o número de moedas guardadas no cofre do moedeiro. O segundo ficheiro deverá
     conter a Lista de Pontuações, que compreende as 20 melhores pontuações e o respetivo nome do jogador. Os dois
     ficheiros devem ser carregados para o sistema no seu processo de arranque.
-
+***
 ## 2 - Arquitetura do sistema
 
 O sistema será implementado numa solução híbrida de _hardware_ e _software_ , como apresentado no diagrama de blocos da Figura
@@ -55,9 +58,9 @@ o moedeiro deverá ser simulado, enquanto o módulo de controlo deverá ser impl
 usando linguagem _Kotlin_.
 ![image](https://github.com/rafaelfonseca55/SpaceInvaders/assets/62186306/4b67e23e-4ee1-4a55-ad91-0763f6b62577)
 
-```
-Figura 2 – Arquitetura do sistema que implementa o jogo Invasores Espaciais ( Space Invaders Game )
-```
+<p align="center">
+  <strong>Figura 2:</strong> Arquitetura do sistema que implementa o jogo Invasores Espaciais ( Space Invaders Game )
+</p>
 O módulo _Keyboard Reader_ é responsável pela descodificação do teclado matricial de 1 2 teclas, determinando qual a tecla
 pressionada e disponibilizando o seu código, com quatro bits, ao módulo _Control_. Caso este não esteja disponível para o receber
 imediatamente, o código da tecla é armazenado até ao limite de dez códigos. O módulo _Control_ processa os dados e envia a
@@ -72,10 +75,9 @@ armazenamento (designado por _Ring Buffer_ ); e _iii_ ) o bloco de entrega ao co
 o módulo _Control_ , implementado em _software_ , é a entidade consumidora.
 ![image](https://github.com/rafaelfonseca55/SpaceInvaders/assets/62186306/1881f74c-c3a4-4b65-a36e-7ec3d812afe9)
 
-
-```
-Figura 3 – Diagrama de blocos do Keyboard Reader
-```
+<p align="center">
+  <strong>Figura 3:</strong> Diagrama de blocos do Keyboard Reader
+</p>
 **_2.1.1 Key Decode_**
 
 O bloco _Key Decode_ deverá implementar um descodificador de um teclado matricial 4x 3 por _hardware_ , sendo constituído por
